@@ -11,6 +11,7 @@ use App\Http\Controllers\DistributionTypeController;
 use App\Http\Controllers\FestivalController;
 use App\Http\Controllers\Festival_video_Controller;
 use App\Http\Controllers\PaymentController;
+use App\Http\Controllers\ReviewController;
 
 Route::get('/user', function (Request $request) {
     return $request->user();
@@ -61,6 +62,12 @@ Route::post(("/create_payment"), [PaymentController::class, 'createPayment']);
 Route::get("/list_payments", [PaymentController::class, 'listPayments']);
 Route::get("/show_payment/{id}", [PaymentController::class, 'showPaymentById']);
 Route::delete("/delete_payment/{id}", [PaymentController::class, 'deletePayment']);
+
+Route::post("/create_review", [ReviewController::class, 'createReview']);
+Route::get("/list_reviews", [ReviewController::class, 'listReviews']);
+Route::get("/show_review/{id}", [ReviewController::class, 'showReviewById']);
+Route::put("/update_review/{id}", [ReviewController::class, 'updateReview']);
+Route::delete("/delete_review/{id}", [ReviewController::class, 'deleteReview']);
 
 
 

@@ -40,7 +40,7 @@ class Festival_video_Controller extends Controller
         'festival_video' => $festivalVideo,
     ]);
     }
-
+   
     public function listFestivalVideos()
     {
         $festivalVideos = Festival_Video::all();

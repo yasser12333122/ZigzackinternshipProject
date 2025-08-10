@@ -56,6 +56,11 @@ class VideoController extends Controller
         if (!$video) {
             return response()->json(['message' => 'Video not found'], 404);
         }
+        if ($video->user_id !== (int)$request->user_id) {
+            return response()->json(['message' => 'Unauthorized to update this video'], 403);
+        }
+
+
         $request->validate([
             'user_id' => 'required|exists:users,id',
             'category_id' => 'required|exists:categories,id',
@@ -71,11 +76,14 @@ class VideoController extends Controller
             'video' => $video,
         ]);
     }
-    public function deleteVideo($id)
+    public function deleteVideo(Request $request,$id)
     {
         $video = Video::findOrFail($id);
         if (!$video) {
             return response()->json(['message' => 'Video not found'], 404);
+        }
+          if ($video->user_id !== (int)$request->user_id) {
+            return response()->json(['message' => 'Unauthorized to update this video'], 403);
         }
         $video->delete();
         return response()->json(['message' => 'Video deleted successfully.']);

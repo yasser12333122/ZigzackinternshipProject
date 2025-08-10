@@ -42,4 +42,13 @@ class Video extends Model
     public function payments()
     {
         return $this->hasMany(Payment::class); // A video can have many payments associated with it
-}};
+
+    }
+
+    public function reviews()
+    {
+        return $this->hasMany(Review::class); // A video can have many reviews
+    }
+
+
+};
